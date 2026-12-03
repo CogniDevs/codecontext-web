@@ -2,7 +2,7 @@
 
 # CodeContext Web
 
-Web application for preparing codebases for Large Language Models (GPT-4o, Claude, DeepSeek, Gemini). Indexes project files, cleans source code of comments and secrets, filters build artifacts, and packages selected sources into structured XML or TXT with accurate token counts.
+Client-side web application for developers that prepares local codebases for Large Language Models (GPT-4o, Claude, DeepSeek, Gemini) by indexing files, stripping comments and secrets, filtering build artifacts, and packaging selected sources into structured XML or TXT with `cl100k_base` token counts.
 
 **[Open Live Web App](https://cognidevs.github.io/codecontext-web/)**
 
@@ -18,7 +18,7 @@ Operates entirely client-side: files are never uploaded to an external server. P
 - **AST Skeletonization**: Replaces function and method bodies with `...` while preserving interfaces, type signatures, and docstrings (via Tree-sitter).
 - **Comment Stripping**: Removes single-line and multi-line comments without damaging string literals or templates.
 - **Secret Sanitization**: Detects and redacts API keys, tokens, private keys, passwords, and connection strings with Shannon entropy analysis.
-- **Accurate Token Counting**: BPE tokenization based on the `cl100k_base` vocabulary (`tiktoken`) executed client-side.
+- **Token Counting**: Client-side BPE tokenization using the `cl100k_base` vocabulary (`tiktoken`).
 - **Import Tracing**: Analyzes and selects local dependencies for chosen source files (Python, TypeScript, JavaScript, C/C++, Rust).
 - **Export Options**: Copy context to clipboard, save to file (`.xml` / `.txt`), or export standalone ASCII folder structure.
 - **System Prompt Templates**: Custom skill roles and generation guidance formatted with structured XML tags.
@@ -27,8 +27,8 @@ Operates entirely client-side: files are never uploaded to an external server. P
 
 ## Operating Modes
 
-1. **Web (Serverless)**: Runs in browser on GitHub Pages. Computational workload executed by WebAssembly (`codecontext-core`).
-2. **Desktop (paired with `codecontext-desktop`)**: Automatically connects to local Rust backend (`/api/*`) when hosted inside desktop webview, gaining unconstrained filesystem access and Git diffing.
+1. **Web (Serverless)**: Runs in the browser on GitHub Pages; parsing and analysis run via WebAssembly (`codecontext-core`).
+2. **Desktop (paired with `codecontext-desktop`)**: Connects to the local Rust backend (`/api/*`) inside the desktop webview for direct filesystem access and Git diffing.
 
 ---
 
