@@ -1,10 +1,19 @@
 **English** | [Русский](README.ru.md)
 
-# CodeContext Web
-
-Client-side web application for developers that prepares local codebases for Large Language Models (GPT-4o, Claude, DeepSeek, Gemini) by indexing files, stripping comments and secrets, filtering build artifacts, and packaging selected sources into structured XML or TXT with `cl100k_base` token counts.
-
-**[Open Live Web App](https://cognidevs.github.io/codecontext-web/)**
+<div align="center">
+  <h1 style="border-bottom: none">CodeContext Web</h1>
+  <p>Client-side web application that packages local codebases for LLMs (GPT-4o, Claude, DeepSeek, Gemini) via Rust + WebAssembly — zero server uploads.</p>
+  <p>
+    <a href="https://cognidevs.github.io/codecontext-web/"><img src="https://img.shields.io/badge/Open_Live_App-GitHub_Pages-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white" alt="Open Live Web App" /></a>
+    <img src="https://img.shields.io/badge/Engine-Rust_%2B_WASM-DEA584?style=for-the-badge&logo=webassembly&logoColor=white" alt="Rust + WebAssembly" />
+    <img src="https://img.shields.io/badge/UI-Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  </p>
+  <p>
+    <a href="#features">Features</a> •
+    <a href="#operating-modes">Modes</a> •
+    <a href="#local-development">Local Dev</a>
+  </p>
+</div>
 
 Operates entirely client-side: files are never uploaded to an external server. Parsing and AST analysis run locally in the browser via a WebAssembly engine compiled from Rust.
 

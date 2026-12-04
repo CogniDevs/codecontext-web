@@ -1,10 +1,19 @@
 [English](README.md) | **Русский**
 
-# CodeContext Web
-
-Клиентское веб-приложение для разработчиков, которое подготавливает локальные проекты к отправке в LLM (GPT-4o, Claude, DeepSeek, Gemini): индексирует файлы, удаляет комментарии и секреты, отфильтровывает бинарные и lock-файлы и упаковывает исходники в структурированный XML или TXT с подсчётом токенов.
-
-**[Открыть приложение онлайн](https://cognidevs.github.io/codecontext-web/)**
+<div align="center">
+  <h1 style="border-bottom: none">CodeContext Web</h1>
+  <p>Клиентское веб-приложение для подготовки локальных проектов к отправке в LLM через Rust + WebAssembly — без загрузки файлов на сервер.</p>
+  <p>
+    <a href="https://cognidevs.github.io/codecontext-web/"><img src="https://img.shields.io/badge/Открыть_онлайн-GitHub_Pages-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white" alt="Открыть приложение онлайн" /></a>
+    <img src="https://img.shields.io/badge/Engine-Rust_%2B_WASM-DEA584?style=for-the-badge&logo=webassembly&logoColor=white" alt="Rust + WebAssembly" />
+    <img src="https://img.shields.io/badge/UI-Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  </p>
+  <p>
+    <a href="#функционал">Функционал</a> •
+    <a href="#режимы-работы">Режимы работы</a> •
+    <a href="#локальный-запуск">Локальный запуск</a>
+  </p>
+</div>
 
 Работает полностью на стороне клиента: файлы не загружаются на сервер, весь парсинг и анализ выполняются локально в браузере через WebAssembly-модуль на Rust.
 
