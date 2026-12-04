@@ -9,8 +9,10 @@ import { firstValueFrom } from 'rxjs';
 
 import { ApiService } from '@services/api.service';
 import { FileSystemService } from '@services/file-system.service';
+import { I18nService } from '@services/i18n.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   extractErrorMessage,
   hasSaveFilePicker,
@@ -23,15 +25,17 @@ import {
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  imports: [TranslatePipe],
 })
 export class FooterComponent {
   protected readonly state = inject(StateService);
   protected readonly platform = inject(PlatformService);
   private readonly fileSystem = inject(FileSystemService);
   private readonly api = inject(ApiService);
+  private readonly i18n = inject(I18nService);
 
-  readonly copyStatus = signal<string>('Скопировать в буфер');
-  readonly saveStatus = signal<string>('');
+  private readonly isCopied = signal<boolean>(false);
+  private readonly isSaved = signal<boolean>(false);
 
   readonly isExportDisabled = computed<boolean>(() => {
     return this.state.generatedPayload().length === 0;
@@ -48,12 +52,16 @@ export class FooterComponent {
     return sanitizeProjectContextFileName(projectName);
   });
 
+  readonly copyButtonText = computed<string>(() => {
+    return this.isCopied()
+      ? this.i18n.t('footer.copied')
+      : this.i18n.t('footer.copyToClipboard');
+  });
+
   readonly saveButtonText = computed<string>(() => {
-    const status = this.saveStatus();
-    if (status) {
-      return status;
-    }
-    return 'Записать в файл';
+    return this.isSaved()
+      ? this.i18n.t('footer.saved')
+      : this.i18n.t('footer.saveToFile');
   });
 
   protected async copyToClipboard(): Promise<void> {
@@ -64,10 +72,10 @@ export class FooterComponent {
 
     try {
       await navigator.clipboard.writeText(payload);
-      this.copyStatus.set('Скопировано! ✓');
-      setTimeout(() => this.copyStatus.set('Скопировать в буфер'), 2000);
+      this.isCopied.set(true);
+      setTimeout(() => this.isCopied.set(false), 2000);
     } catch {
-      alert('Не удалось скопировать контекст в буфер обмена.');
+      alert(this.i18n.t('footer.copyError'));
     }
   }
 
@@ -95,14 +103,18 @@ export class FooterComponent {
       if (targetPath) {
         this.api.saveFile(targetPath, payload).subscribe({
           next: () => {
-            this.state.appendLog(`Контекст записан на диск: ${targetPath}`);
-            this.saveStatus.set('Сохранено! ✓');
-            setTimeout(() => this.saveStatus.set(''), 2000);
+            this.state.appendLog(
+              this.i18n.t('footer.logSavedDisk', { path: targetPath }),
+            );
+            this.isSaved.set(true);
+            setTimeout(() => this.isSaved.set(false), 2000);
           },
           error: (err: unknown) => {
             const msg = extractErrorMessage(err);
-            this.state.appendLog(`Ошибка записи файла: ${msg}`);
-            alert(`Ошибка записи файла: ${msg}`);
+            this.state.appendLog(
+              this.i18n.t('footer.logSaveError', { message: msg }),
+            );
+            alert(this.i18n.t('footer.logSaveError', { message: msg }));
           },
         });
       }
@@ -117,7 +129,7 @@ export class FooterComponent {
           suggestedName: defaultName,
           types: [
             {
-              description: 'Text Document',
+              description: this.i18n.t('footer.textDocument'),
               accept: { [mimeType]: ['.txt'] },
             },
           ],
@@ -125,9 +137,11 @@ export class FooterComponent {
         const writable = await handle.createWritable();
         await writable.write(payload);
         await writable.close();
-        this.state.appendLog(`Файл успешно сохранен: ${defaultName}`);
-        this.saveStatus.set('Сохранено! ✓');
-        setTimeout(() => this.saveStatus.set(''), 2000);
+        this.state.appendLog(
+          this.i18n.t('footer.logFileSavedSuccess', { name: defaultName }),
+        );
+        this.isSaved.set(true);
+        setTimeout(() => this.isSaved.set(false), 2000);
         return;
       } catch (err: unknown) {
         const isAbort = err instanceof Error && err.name === 'AbortError';
@@ -144,8 +158,10 @@ export class FooterComponent {
     anchor.download = defaultName;
     anchor.click();
     URL.revokeObjectURL(url);
-    this.state.appendLog(`Файл сохранен: ${defaultName}`);
-    this.saveStatus.set('Сохранено! ✓');
-    setTimeout(() => this.saveStatus.set(''), 2000);
+    this.state.appendLog(
+      this.i18n.t('footer.logFileSaved', { name: defaultName }),
+    );
+    this.isSaved.set(true);
+    setTimeout(() => this.isSaved.set(false), 2000);
   }
 }

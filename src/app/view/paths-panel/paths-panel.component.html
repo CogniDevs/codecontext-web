@@ -1,22 +1,22 @@
 <div class="paths-panel-container">
   <div class="paths-group">
-    <div class="group-title">Папка проекта</div>
+    <div class="group-title">{{ 'paths.title' | t }}</div>
 
     <div class="path-row">
-      <label class="path-label" for="projectDirInput">Проект:</label>
+      <label class="path-label" for="projectDirInput">{{ 'paths.label' | t }}</label>
       <input
         id="projectDirInput"
         type="text"
         class="form-control path-input"
         [value]="state.rootPath()"
         (input)="onProjectDirChange($event)"
-        placeholder="Выберите папку проекта через кнопку или перетащите в окно..."
+        [placeholder]="'paths.placeholder' | t"
       />
       <button
         type="button"
         class="btn btn-icon"
         (click)="browseProjectDir()"
-        title="Обзор папки проекта..."
+        [title]="'paths.browseTitle' | t"
       >
         <span class="icon icon-folder-open"></span>
       </button>

@@ -1,19 +1,19 @@
 <div class="control-panel-container">
   <div class="panel-section">
     <div class="group-box">
-      <div class="group-title">Параметры контекста и ИИ</div>
+      <div class="group-title">{{ 'control.title' | t }}</div>
 
       <div class="form-group">
         <div class="label-row">
           <label class="form-label" for="promptSelect"
-            >Шаблон задачи (Скилл):</label
+            >{{ 'control.promptLabel' | t }}</label
           >
           <div class="btn-group">
             <button
               type="button"
               class="btn btn-icon btn-xs"
               (click)="onAddPrompt()"
-              title="Добавить новый шаблон скилла"
+              [title]="'control.addPromptTitle' | t"
             >
               <span class="icon icon-add"></span>
             </button>
@@ -21,7 +21,7 @@
               type="button"
               class="btn btn-icon btn-xs"
               (click)="onEditPrompt()"
-              title="Редактировать текущий шаблон скилла"
+              [title]="'control.editPromptTitle' | t"
             >
               <span class="icon icon-edit"></span>
             </button>
@@ -35,14 +35,20 @@
           (change)="onPromptChange($event)"
         >
           @for (preset of promptPresets(); track preset.key) {
-            <option [value]="preset.key">{{ preset.title }}</option>
+            <option [value]="preset.key">
+              {{
+                preset.key === "just_code" && !preset.custom
+                  ? ("control.justCodePreset" | t)
+                  : preset.title
+              }}
+            </option>
           }
         </select>
       </div>
 
       <div class="form-group budget-group">
         <label class="form-label" for="budgetSelect"
-          >Лимит токенов (Smart Budget):</label
+          >{{ 'control.budgetLabel' | t }}</label
         >
         <select
           id="budgetSelect"
@@ -50,9 +56,13 @@
           [value]="state.transformOptions().max_token_budget ?? 'null'"
           (change)="onBudgetChange($event)"
         >
-          @for (opt of budgetOptions; track opt.label) {
+          @for (opt of budgetOptions; track opt.value) {
             <option [value]="opt.value === null ? 'null' : opt.value">
-              {{ opt.label }}
+              {{
+                opt.countText
+                  ? (opt.labelKey | t: { count: opt.countText })
+                  : (opt.labelKey | t)
+              }}
             </option>
           }
         </select>
@@ -65,7 +75,7 @@
             [checked]="state.transformOptions().xml_format"
             (change)="updateBooleanOption('xml_format', $event)"
           />
-          <span>Формат XML</span>
+          <span>{{ 'control.xmlFormat' | t }}</span>
         </label>
 
         <label class="checkbox-label">
@@ -74,7 +84,7 @@
             [checked]="state.transformOptions().strip_comments"
             (change)="updateBooleanOption('strip_comments', $event)"
           />
-          <span>Без комментариев</span>
+          <span>{{ 'control.stripComments' | t }}</span>
         </label>
 
         <label class="checkbox-label">
@@ -83,7 +93,7 @@
             [checked]="state.transformOptions().compress_whitespace"
             (change)="updateBooleanOption('compress_whitespace', $event)"
           />
-          <span>Сжать код</span>
+          <span>{{ 'control.compressWhitespace' | t }}</span>
         </label>
 
         <label class="checkbox-label">
@@ -92,7 +102,7 @@
             [checked]="state.transformOptions().sanitize_secrets"
             (change)="updateBooleanOption('sanitize_secrets', $event)"
           />
-          <span>Скрыть секреты</span>
+          <span>{{ 'control.sanitizeSecrets' | t }}</span>
         </label>
 
         <label class="checkbox-label">
@@ -101,7 +111,7 @@
             [checked]="state.transformOptions().skeleton_mode"
             (change)="updateBooleanOption('skeleton_mode', $event)"
           />
-          <span>Скелет (сигнатуры)</span>
+          <span>{{ 'control.skeletonMode' | t }}</span>
         </label>
 
         <label class="checkbox-label">
@@ -110,7 +120,7 @@
             [checked]="state.transformOptions().auto_watch ?? true"
             (change)="updateBooleanOption('auto_watch', $event)"
           />
-          <span>Авто-слежение</span>
+          <span>{{ 'control.autoWatch' | t }}</span>
         </label>
 
         <label
@@ -118,8 +128,8 @@
           [class.disabled]="!isGitDiffAvailable()"
           [title]="
             isGitDiffAvailable()
-              ? 'Сформировать контекст в виде Git Diff патча'
-              : 'Git Diff доступен только в Desktop-режиме'
+              ? ('control.gitDiffAvailableTitle' | t)
+              : ('control.gitDiffUnavailableTitle' | t)
           "
         >
           <input
@@ -129,14 +139,14 @@
             (change)="updateBooleanOption('git_diff_mode', $event)"
           />
           <span class="icon icon-git-diff"></span>
-          <span>Git Diff (Дельта)</span>
+          <span>{{ 'control.gitDiff' | t }}</span>
         </label>
       </div>
 
       @if (isDiffModeActive()) {
         <div class="form-group extra-option">
           <label class="form-label" for="contextLinesInput">
-            Строк контекста в Diff (U-lines):
+            {{ 'control.diffContextLines' | t }}
           </label>
           <input
             id="contextLinesInput"
@@ -155,14 +165,14 @@
   <div class="log-section">
     <div class="group-box log-box">
       <div class="group-header">
-        <span class="group-title">Лог работы</span>
+        <span class="group-title">{{ 'control.workLog' | t }}</span>
         <button
           type="button"
           class="btn-clear-log"
           (click)="onClearLogs()"
-          title="Очистить журнал логов"
+          [title]="'control.clearLogTitle' | t"
         >
-          Очистить
+          {{ 'control.clearLog' | t }}
         </button>
       </div>
 
@@ -177,9 +187,9 @@
 
   <div class="preview-section">
     <div class="preview-header">
-      <h3>Превью сгенерированного контекста</h3>
+      <h3>{{ 'control.previewTitle' | t }}</h3>
       @if (state.isGenerating()) {
-        <span class="badge">Генерация...</span>
+        <span class="badge">{{ 'control.generating' | t }}</span>
       }
     </div>
 
@@ -187,7 +197,7 @@
       class="form-control preview-textarea text-mono"
       readonly
       [value]="state.previewPayload()"
-      placeholder="Скомпилированный контекст проекта появится здесь после выбора файлов..."
+      [placeholder]="'control.previewPlaceholder' | t"
     ></textarea>
   </div>
 </div>

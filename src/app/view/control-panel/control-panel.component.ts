@@ -19,6 +19,7 @@ import { PromptPreset } from '@models/prompt.model';
 import { ApiService } from '@services/api.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   BooleanTransformOption,
   BudgetOption,
@@ -34,6 +35,7 @@ import {
   styleUrl: './control-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  imports: [TranslatePipe],
 })
 export class ControlPanelComponent implements OnInit {
   protected readonly budgetOptions: readonly BudgetOption[] = BUDGET_OPTIONS;

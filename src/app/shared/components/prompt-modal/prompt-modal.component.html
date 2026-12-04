@@ -5,8 +5,8 @@
         <h2>
           {{
             mode() === "edit"
-              ? "Редактирование скилла ИИ"
-              : "Конструктор скиллов ИИ"
+              ? ("prompt.editTitle" | t)
+              : ("prompt.createTitle" | t)
           }}
         </h2>
         <button class="btn-close" type="button" (click)="close()">✕</button>
@@ -17,7 +17,7 @@
           <form [formGroup]="form" class="edit-mode-container">
             <div class="form-group">
               <label class="form-label" for="promptTitle"
-                >Название скилла:</label
+                >{{ 'prompt.nameLabel' | t }}</label
               >
               <input
                 id="promptTitle"
@@ -29,7 +29,7 @@
 
             <div class="form-group flex-1">
               <label class="form-label" for="promptText">
-                Текст системной инструкции для ИИ-ассистента:
+                {{ 'prompt.instructionLabel' | t }}
               </label>
               <textarea
                 id="promptText"
@@ -43,13 +43,13 @@
             <form [formGroup]="form">
               <div class="form-group">
                 <label class="form-label" for="newPromptTitle"
-                  >Название нового скилла:</label
+                  >{{ 'prompt.newNameLabel' | t }}</label
                 >
                 <input
                   id="newPromptTitle"
                   type="text"
                   class="form-control"
-                  placeholder="Например: Python Senior Architect"
+                  [placeholder]="'prompt.newNamePlaceholder' | t"
                   formControlName="title"
                 />
               </div>
@@ -63,7 +63,7 @@
                   [class.active]="activeCategory() === cat.key"
                   (click)="setCategory(cat.key)"
                 >
-                  {{ cat.title }}
+                  {{ cat.titleKey | t }}
                 </button>
               }
             </div>
@@ -103,12 +103,12 @@
         >
           {{
             mode() === "edit"
-              ? "Сохранить изменения"
-              : "Собрать и сохранить скилл"
+              ? ("prompt.saveChanges" | t)
+              : ("prompt.buildAndSave" | t)
           }}
         </button>
         <button class="btn btn-secondary" type="button" (click)="close()">
-          Отмена
+          {{ 'prompt.cancel' | t }}
         </button>
       </div>
     </div>

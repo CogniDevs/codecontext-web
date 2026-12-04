@@ -1,6 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 
 import { ScanOptions, TransformOptions } from '@models/settings.model';
+import { I18nService } from '@services/i18n.service';
 import { extractErrorMessage } from '@core/utils/type-guards';
 
 interface WasmCoreModule {
@@ -64,6 +65,8 @@ function isWasmCoreModule(value: unknown): value is WasmCoreModule {
   providedIn: 'root',
 })
 export class WasmService {
+  private readonly i18n = inject(I18nService);
+
   readonly isLoaded = signal<boolean>(false);
   readonly error = signal<string | null>(null);
 
@@ -204,9 +207,7 @@ export class WasmService {
       const importedModule: unknown = await import(jsUrl);
 
       if (!isWasmCoreModule(importedModule)) {
-        throw new Error(
-          'Загруженный модуль WebAssembly не соответствует требуемому интерфейсу ядра.',
-        );
+        throw new Error(this.i18n.t('wasm.invalidInterface'));
       }
 
       const wasmUrl = new URL('assets/wasm/codecontext_core_bg.wasm', baseUrl)

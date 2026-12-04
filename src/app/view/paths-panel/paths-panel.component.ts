@@ -14,8 +14,10 @@ import {
 import { FileNode } from '@models/tree.model';
 import { ApiService } from '@services/api.service';
 import { FileSystemService } from '@services/file-system.service';
+import { I18nService } from '@services/i18n.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { extractErrorMessage } from '@core/utils/type-guards';
 
 @Component({
@@ -24,12 +26,14 @@ import { extractErrorMessage } from '@core/utils/type-guards';
   styleUrl: './paths-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  imports: [TranslatePipe],
 })
 export class PathsPanelComponent {
   protected readonly state = inject(StateService);
   protected readonly platform = inject(PlatformService);
   protected readonly fileSystem = inject(FileSystemService);
   private readonly api = inject(ApiService);
+  private readonly i18n = inject(I18nService);
 
   protected readonly browseDesktopTrigger$ = new Subject<void>();
 
@@ -57,14 +61,16 @@ export class PathsPanelComponent {
               catchError((err: unknown) => {
                 this.state.isGenerating.set(false);
                 const message = extractErrorMessage(err);
-                this.state.appendLog(`Ошибка сканирования: ${message}`);
+                this.state.appendLog(
+                  this.i18n.t('paths.scanError', { message }),
+                );
                 return EMPTY;
               }),
             );
         }),
         catchError((err: unknown) => {
           const message = extractErrorMessage(err);
-          this.state.appendLog(`Ошибка диалога: ${message}`);
+          this.state.appendLog(this.i18n.t('paths.dialogError', { message }));
           return EMPTY;
         }),
       );
@@ -103,7 +109,7 @@ export class PathsPanelComponent {
       const isAbort = err instanceof Error && err.name === 'AbortError';
       if (!isAbort) {
         const message = extractErrorMessage(err);
-        this.state.appendLog(`Ошибка открытия директории: ${message}`);
+        this.state.appendLog(this.i18n.t('paths.openDirError', { message }));
       }
     }
   }

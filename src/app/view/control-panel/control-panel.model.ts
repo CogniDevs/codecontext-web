@@ -1,5 +1,8 @@
+import { TranslationKey } from '@services/i18n.service';
+
 export interface BudgetOption {
-  readonly label: string;
+  readonly labelKey: TranslationKey;
+  readonly countText?: string;
   readonly value: number | null;
 }
 

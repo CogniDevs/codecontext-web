@@ -148,6 +148,7 @@ export const MAX_PREVIEW_LENGTH = 120000;
 export const STORAGE_KEY_SCAN = 'codecontext_scan_options';
 export const STORAGE_KEY_TRANSFORM = 'codecontext_transform_options';
 export const STORAGE_KEY_THEME = 'codecontext_theme';
+export const STORAGE_KEY_LANG = 'codecontext_lang';
 
 export const FALLBACK_SCAN_OPTIONS: ScanOptions = {
   use_gitignore: true,

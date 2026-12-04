@@ -1,15 +1,15 @@
 <footer class="app-footer">
   <div class="stats-info">
     <span class="stat-item">
-      Выбрано файлов: <strong>{{ state.selectedFilesCount() }}</strong>
+      {{ 'footer.selectedFiles' | t }} <strong>{{ state.selectedFilesCount() }}</strong>
     </span>
     <span class="separator">|</span>
     <span class="stat-item">
-      Размер: <strong>{{ state.totalSizeKb() }} KB</strong>
+      {{ 'footer.size' | t }} <strong>{{ state.totalSizeKb() }} KB</strong>
     </span>
     <span class="separator">|</span>
     <span class="stat-item">
-      Токены (Rust/Tiktoken): <strong>~{{ state.tokenCount() }}</strong>
+      {{ 'footer.tokens' | t }} <strong>~{{ state.tokenCount() }}</strong>
     </span>
   </div>
 
@@ -20,7 +20,7 @@
       [disabled]="isExportDisabled()"
       (click)="copyToClipboard()"
     >
-      {{ copyStatus() }}
+      {{ copyButtonText() }}
     </button>
 
     <button

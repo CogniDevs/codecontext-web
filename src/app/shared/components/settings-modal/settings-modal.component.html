@@ -2,7 +2,7 @@
   <div class="modal-backdrop" (click)="close()">
     <div class="modal-container" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h2>Настройки CodeContext</h2>
+        <h2>{{ 'settings.title' | t }}</h2>
         <button class="btn-close" type="button" (click)="close()">✕</button>
       </div>
 
@@ -14,7 +14,7 @@
             [class.active]="activeTab() === tab.id"
             (click)="setTab(tab.id)"
           >
-            {{ tab.label }}
+            {{ tab.labelKey | t }}
           </button>
         }
       </div>
@@ -23,47 +23,41 @@
         @if (activeTab() === "general") {
           <div class="tab-content">
             <div class="form-section">
-              <h3>Параметры фильтрации диска</h3>
+              <h3>{{ 'settings.diskFilterTitle' | t }}</h3>
               <label class="checkbox-label">
                 <input type="checkbox" formControlName="useGitignore" />
-                <span>Использовать правила .gitignore</span>
+                <span>{{ 'settings.useGitignore' | t }}</span>
               </label>
 
               <label class="checkbox-label">
                 <input type="checkbox" formControlName="ignoreBinary" />
-                <span
-                  >Игнорировать бинарные файлы (картинки, архивы,
-                  исполняемые)</span
-                >
+                <span>{{ 'settings.ignoreBinary' | t }}</span>
               </label>
 
               <label class="checkbox-label">
                 <input type="checkbox" formControlName="ignoreLockfiles" />
-                <span>Игнорировать лок-файлы и автогенерацию</span>
+                <span>{{ 'settings.ignoreLockfiles' | t }}</span>
               </label>
 
               <label class="checkbox-label">
                 <input type="checkbox" formControlName="alwaysSendFullTree" />
-                <span
-                  >Всегда экспортировать полную структуру проекта
-                  (ASCII-дерево)</span
-                >
+                <span>{{ 'settings.alwaysFullTree' | t }}</span>
               </label>
             </div>
 
             <div class="form-section">
-              <h3>Оформление</h3>
+              <h3>{{ 'settings.appearanceTitle' | t }}</h3>
               <div class="form-group">
                 <label class="form-label" for="themeSelect"
-                  >Тема интерфейса:</label
+                  >{{ 'settings.themeLabel' | t }}</label
                 >
                 <select
                   id="themeSelect"
                   class="form-control"
                   formControlName="theme"
                 >
-                  <option value="dark">Темная (VS Code)</option>
-                  <option value="light">Светлая</option>
+                  <option value="dark">{{ 'settings.themeDark' | t }}</option>
+                  <option value="light">{{ 'settings.themeLight' | t }}</option>
                 </select>
               </div>
             </div>
@@ -73,13 +67,13 @@
         @if (activeTab() === "extensions") {
           <div class="tab-content">
             <p class="info-text">
-              Выберите файлы, которые нужно выгружать в LLM.<br />
-              <span class="badge-sample active">Синий бадж</span> — СКАНИРУЕТСЯ
-              &nbsp; <span class="badge-sample">Серый бадж</span> — ИГНОРИРУЕТСЯ
+              {{ 'settings.extInfoPrefix' | t }}<br />
+              <span class="badge-sample active">{{ 'settings.badgeActive' | t }}</span> — {{ 'settings.statusScanned' | t }}
+              &nbsp; <span class="badge-sample">{{ 'settings.badgeInactive' | t }}</span> — {{ 'settings.statusIgnored' | t }}
             </p>
 
             <div class="form-group">
-              <label class="form-label" for="presetSelect">Пресет:</label>
+              <label class="form-label" for="presetSelect">{{ 'settings.presetLabel' | t }}</label>
               <select
                 id="presetSelect"
                 class="form-control"
@@ -117,7 +111,7 @@
                 class="btn btn-secondary"
                 (click)="addCustomExtension()"
               >
-                Добавить
+                {{ 'settings.add' | t }}
               </button>
             </div>
           </div>
@@ -126,9 +120,9 @@
         @if (activeTab() === "excludes") {
           <div class="tab-content">
             <p class="info-text">
-              Выберите папки, которые нужно безусловно исключить из парсинга.<br />
-              <span class="badge-sample active">Синий бадж</span> — ИГНОРИРУЕТСЯ
-              &nbsp; <span class="badge-sample">Серый бадж</span> — СКАНИРУЕТСЯ
+              {{ 'settings.excludesInfoPrefix' | t }}<br />
+              <span class="badge-sample active">{{ 'settings.badgeActive' | t }}</span> — {{ 'settings.statusIgnored' | t }}
+              &nbsp; <span class="badge-sample">{{ 'settings.badgeInactive' | t }}</span> — {{ 'settings.statusScanned' | t }}
             </p>
 
             <div class="badges-grid">
@@ -157,7 +151,7 @@
                 class="btn btn-secondary"
                 (click)="addCustomExclude()"
               >
-                Добавить
+                {{ 'settings.add' | t }}
               </button>
             </div>
           </div>
@@ -166,11 +160,9 @@
         @if (activeTab() === "gitignore") {
           <div class="tab-content">
             <p class="info-text">
-              Правила из .gitignore вашего проекта.<br />
-              <span class="badge-sample active">Синий бадж</span> — правило
-              АКТИВНО (файлы скрыты).<br />
-              <span class="badge-sample">Серый бадж</span> — правило ОТКЛЮЧЕНО
-              (файлы будут принудительно добавлены в сканирование).
+              {{ 'settings.gitignoreInfoPrefix' | t }}<br />
+              <span class="badge-sample active">{{ 'settings.badgeActive' | t }}</span> — {{ 'settings.gitignoreActiveDesc' | t }}<br />
+              <span class="badge-sample">{{ 'settings.badgeInactive' | t }}</span> — {{ 'settings.gitignoreInactiveDesc' | t }}
             </p>
 
             @if (projectGitignoreRules().length > 0) {
@@ -188,8 +180,7 @@
               </div>
             } @else {
               <p class="text-muted">
-                В открытом проекте не найден файл .gitignore или в нем
-                отсутствуют правила.
+                {{ 'settings.gitignoreEmpty' | t }}
               </p>
             }
           </div>
@@ -198,10 +189,10 @@
 
       <div class="modal-footer">
         <button type="button" class="btn" (click)="saveAndClose()">
-          Сохранить настройки
+          {{ 'settings.save' | t }}
         </button>
         <button type="button" class="btn btn-secondary" (click)="close()">
-          Отмена
+          {{ 'settings.cancel' | t }}
         </button>
       </div>
     </div>

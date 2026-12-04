@@ -14,6 +14,7 @@ import { PromptPreset } from '@models/prompt.model';
 import { WatcherEvent } from '@models/api.model';
 import { ApiService } from '@services/api.service';
 import { FileSystemService } from '@services/file-system.service';
+import { I18nService } from '@services/i18n.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
 import { HeaderComponent } from '@layouts/header/header.component';
@@ -23,6 +24,7 @@ import { TreePanelComponent } from '@view/tree-panel/tree-panel.component';
 import { ControlPanelComponent } from '@view/control-panel/control-panel.component';
 import { PromptModalComponent } from '@shared/components/prompt-modal/prompt-modal.component';
 import { SettingsModalComponent } from '@shared/components/settings-modal/settings-modal.component';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   extractErrorMessage,
   isDesktopNativeFile,
@@ -42,6 +44,7 @@ import {
     FooterComponent,
     PromptModalComponent,
     SettingsModalComponent,
+    TranslatePipe,
   ],
 })
 export class WorkspaceLayoutComponent implements OnInit {
@@ -49,6 +52,7 @@ export class WorkspaceLayoutComponent implements OnInit {
   protected readonly stateService = inject(StateService);
   protected readonly platformService = inject(PlatformService);
   private readonly apiService = inject(ApiService);
+  private readonly i18n = inject(I18nService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly promptModal =
@@ -74,8 +78,8 @@ export class WorkspaceLayoutComponent implements OnInit {
                 : '';
               this.stateService.appendLog(
                 relPath
-                  ? `Авто-слежение: зафиксировано изменение '${relPath}'`
-                  : 'Авто-слежение: зафиксированы изменения в проекте',
+                  ? this.i18n.t('workspace.autoWatchFile', { path: relPath })
+                  : this.i18n.t('workspace.autoWatchProject'),
               );
               this.stateService.schedulePayloadGeneration();
             }
@@ -167,7 +171,7 @@ export class WorkspaceLayoutComponent implements OnInit {
               this.stateService.isGenerating.set(false);
               const msg = extractErrorMessage(err);
               this.stateService.appendLog(
-                `Ошибка сканирования перетащенной папки: ${msg}`,
+                this.i18n.t('workspace.dropScanError', { message: msg }),
               );
             },
           });

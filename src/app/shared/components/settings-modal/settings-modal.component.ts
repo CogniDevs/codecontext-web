@@ -17,6 +17,7 @@ import { ApiService } from '@services/api.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
 import { ThemeService } from '@services/theme.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   SettingsModalTabItem,
   SettingsPresetMap,
@@ -30,7 +31,7 @@ import { SETTINGS_TABS } from '@shared/components/settings-modal/settings-modal.
   styleUrl: './settings-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
 })
 export class SettingsModalComponent implements OnInit {
   protected readonly tabs: readonly SettingsModalTabItem[] = SETTINGS_TABS;

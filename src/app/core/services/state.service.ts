@@ -37,6 +37,7 @@ import {
 } from '@models/api.model';
 import { ApiService } from '@services/api.service';
 import { FileSystemService } from '@services/file-system.service';
+import { I18nService } from '@services/i18n.service';
 import { PlatformService } from '@services/platform.service';
 import { WasmService } from '@services/wasm.service';
 import {
@@ -64,6 +65,7 @@ export class StateService {
   private readonly api = inject(ApiService);
   private readonly wasm = inject(WasmService);
   private readonly fileSystem = inject(FileSystemService);
+  private readonly i18n = inject(I18nService);
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -88,7 +90,7 @@ export class StateService {
   readonly gitModifiedFiles = signal<readonly string[]>([]);
   readonly projectGitignoreRules = signal<readonly string[]>([]);
   readonly workLogs = signal<readonly string[]>([
-    'CodeContext инициализирован.',
+    this.i18n.t('log.initialized'),
   ]);
 
   readonly selectedFilesCount = computed<number>(
@@ -127,7 +129,7 @@ export class StateService {
     }
     const truncated = this.generatedPayload().substring(0, MAX_PREVIEW_LENGTH);
     const totalKb = Math.round(this.generatedPayload().length / 1024);
-    return `${truncated}\n\n[... Превью усечено для плавности интерфейса (полный размер: ${totalKb} KB). Полный контекст копируется в буфер и записывается в файл без сокращений ...]`;
+    return `${truncated}\n\n${this.i18n.t('preview.truncated', { totalKb })}`;
   });
 
   private readonly generateHandler$ = this.generateTrigger$.pipe(
@@ -412,14 +414,14 @@ export class StateService {
     }
     this.selectedPaths.set(newSet);
     this.appendLog(
-      check ? 'Выделены все файлы проекта.' : 'Выделение файлов снято.',
+      this.i18n.t(check ? 'log.selectedAll' : 'log.deselectedAll'),
     );
   }
 
   selectGitModifiedFilesOnly(): void {
     const root = this.fileSystem.rootNode();
     if (!root || this.gitModifiedFiles().length === 0) {
-      this.appendLog('Git: нет измененных файлов для выделения.');
+      this.appendLog(this.i18n.t('log.gitNoModified'));
       return;
     }
 
@@ -434,7 +436,7 @@ export class StateService {
     }
     this.selectedPaths.set(matchingSet);
     this.appendLog(
-      `Git Status: выделено ${matchingSet.size} измененных файлов.`,
+      this.i18n.t('log.gitSelected', { count: matchingSet.size }),
     );
   }
 
@@ -513,7 +515,10 @@ export class StateService {
         return next;
       });
       this.appendLog(
-        `Импорты: выделено ${deps.length} зависимостей для '${focusedRelPath}'.`,
+        this.i18n.t('log.importsSelected', {
+          count: deps.length,
+          path: focusedRelPath,
+        }),
       );
       return deps.length;
     }
@@ -540,7 +545,7 @@ export class StateService {
       const res = await firstValueFrom(this.api.generateStandaloneTree(req));
       if (res.tree_text) {
         await navigator.clipboard.writeText(res.tree_text);
-        this.appendLog('Скопирована только ASCII-структура проекта.');
+        this.appendLog(this.i18n.t('log.copiedTree'));
         return res.tree_text;
       }
     } else {
@@ -554,7 +559,7 @@ export class StateService {
       );
       if (treeText) {
         await navigator.clipboard.writeText(treeText);
-        this.appendLog('Скопирована только ASCII-структура проекта (WASM).');
+        this.appendLog(this.i18n.t('log.copiedTreeWasm'));
         return treeText;
       }
     }
@@ -617,10 +622,10 @@ export class StateService {
                 const content = await this.fileSystem.getFileContent(node);
                 return [node.rel_path, content] as [string, string];
               } catch {
-                return [node.rel_path, '[Error reading file]'] as [
-                  string,
-                  string,
-                ];
+                return [
+                  node.rel_path,
+                  this.i18n.t('error.readingFile'),
+                ] as [string, string];
               }
             }),
           );
@@ -653,7 +658,9 @@ export class StateService {
       this.generatedPayload.set('');
       return '';
     } catch (err: unknown) {
-      const errMsg = `[Error generating context: ${extractErrorMessage(err)}]`;
+      const errMsg = this.i18n.t('error.generatingContext', {
+        message: extractErrorMessage(err),
+      });
       this.generatedPayload.set(errMsg);
       return errMsg;
     } finally {

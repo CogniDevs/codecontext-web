@@ -7,9 +7,11 @@ import {
 } from '@angular/core';
 
 import { FileSystemService } from '@services/file-system.service';
+import { I18nService } from '@services/i18n.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
 import { ThemeService } from '@services/theme.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-header',
@@ -17,9 +19,11 @@ import { ThemeService } from '@services/theme.service';
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  imports: [TranslatePipe],
 })
 export class HeaderComponent {
   protected readonly themeService = inject(ThemeService);
+  protected readonly i18n = inject(I18nService);
   protected readonly fileSystemService = inject(FileSystemService);
   protected readonly stateService = inject(StateService);
   protected readonly platformService = inject(PlatformService);
@@ -41,13 +45,17 @@ export class HeaderComponent {
 
   protected readonly platformBadge = computed<string>(() => {
     if (this.platformService.isChecking()) {
-      return 'Проверка...';
+      return this.i18n.t('header.checking');
     }
     return this.platformService.isDesktop() ? 'Desktop API' : 'WASM Web';
   });
 
   protected onOpenSettings(): void {
     this.openSettingsRequested.emit();
+  }
+
+  protected onToggleLang(): void {
+    this.i18n.toggleLang();
   }
 
   protected onToggleTheme(): void {

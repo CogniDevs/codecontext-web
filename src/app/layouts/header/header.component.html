@@ -17,13 +17,23 @@
   <div class="header-actions">
     <button type="button" class="btn btn-secondary" (click)="onOpenSettings()">
       <span class="icon icon-settings"></span>
-      <span>Параметры</span>
+      <span>{{ 'header.settings' | t }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary btn-lang"
+      (click)="onToggleLang()"
+      [title]="'header.toggleLang' | t"
+    >
+      {{ i18n.lang() === 'ru' ? 'RU' : 'EN' }}
     </button>
 
     <button
       type="button"
       class="btn btn-secondary"
       (click)="onToggleTheme()"
+      [title]="'header.toggleTheme' | t"
     >
       @if (themeService.currentTheme() === "dark") {
         <span class="icon icon-sun"></span>

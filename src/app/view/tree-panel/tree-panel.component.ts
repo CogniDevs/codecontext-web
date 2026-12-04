@@ -22,6 +22,7 @@ import { ApiService } from '@services/api.service';
 import { FileSystemService } from '@services/file-system.service';
 import { PlatformService } from '@services/platform.service';
 import { StateService } from '@services/state.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TreeNodeComponent } from '@view/tree-panel/tree-node/tree-node.component';
 
 @Component({
@@ -30,7 +31,7 @@ import { TreeNodeComponent } from '@view/tree-panel/tree-node/tree-node.componen
   styleUrl: './tree-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [TreeNodeComponent],
+  imports: [TreeNodeComponent, TranslatePipe],
 })
 export class TreePanelComponent {
   protected readonly fileSystemService = inject(FileSystemService);

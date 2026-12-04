@@ -21,6 +21,7 @@ import { catchError, EMPTY, tap } from 'rxjs';
 import { PromptPreset, RuleItem } from '@models/prompt.model';
 import { ApiService } from '@services/api.service';
 import { PlatformService } from '@services/platform.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import {
   CategoryTab,
   PromptModalMode,
@@ -36,7 +37,7 @@ import {
   styleUrl: './prompt-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
 })
 export class PromptModalComponent implements OnInit {
   protected readonly categories: readonly CategoryTab[] = CATEGORY_TABS;
